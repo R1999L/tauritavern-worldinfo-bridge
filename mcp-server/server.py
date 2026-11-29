@@ -138,7 +138,21 @@ async def app_lifespan(_server: MCPServer):
         await bridge.stop()
 
 
-mcp = MCPServer("tauritavern-worldinfo-bridge", lifespan=app_lifespan)
+WORLDINFO_INSTRUCTIONS = """\
+Best practices for reading and writing TauriTavern World Info entries via this MCP:
+1. Read before write: Call `list_worldbooks` and `search_entries` (or `get_worldbook`) first to inspect existing entries, naming conventions, and foreshadowed characters before creating new entries.
+2. Preserve uid on updates: Omit `uid` only when creating a brand-new entry. When updating an existing entry, pass its original `uid` and only set the fields you intend to change.
+3. Prevent false triggers in `keys`: Never put high-frequency generic words (e.g. "学校", "老师", "他", "家里") into `keys`. Prefer exact full names (with and without spaces), distinct nicknames, or specific organizations/locations.
+4. Trigger strategy (`constant` vs selective): Set `constant=false` for normal characters, locations, and events so they only activate on keywords. Reserve `constant=true` strictly for core protagonists or global rules.
+5. Consistent third-person prose: Write `content` in clear third-person Markdown covering appearance, personality, background, and relationship hooks without contradicting existing worldbook facts. If paired with a character-design skill, keep the character bible as the single source of truth.
+6. Destructive ops: Confirm with the user before calling `delete_entry` or bulk-overwriting existing entries.
+"""
+
+mcp = MCPServer(
+    "tauritavern-worldinfo-bridge",
+    instructions=WORLDINFO_INSTRUCTIONS,
+    lifespan=app_lifespan,
+)
 
 
 @mcp.tool()

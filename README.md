@@ -17,7 +17,7 @@
 
 将 `extension/` 文件夹复制（或创建目录符号链接）到 TauriTavern 的第三方扩展目录，命名为 `worldinfo-bridge`：
 
-- **便携版**：`<TauriTavern目录>\data\default-user\extensions\worldinfo-bridge`
+- **便携版（常见路径）**：`<TauriTavern目录>\data\extensions\third-party\worldinfo-bridge`（若为旧版或特定目录结构，也可能是 `data\default-user\extensions\worldinfo-bridge`）
 - **Windows 安装版**：`%APPDATA%\com.tauritavern.client\data\default-user\extensions\worldinfo-bridge`
 
 例如在 PowerShell 中使用目录链接（推荐，方便后续直接更新源码）：
@@ -76,3 +76,9 @@ uv sync --project "<项目本地路径>\mcp-server"
 | `upsert_entry` | 新增条目或按 `uid` 局部更新条目并立即保存 |
 | `delete_entry` | 按 `uid` 删除指定条目并立即保存 |
 | `get_last_activations` | 获取上一轮对话中实际激活的世界书条目（需 TauriTavern 宿主支持） |
+
+---
+
+## 4. 世界书书写与操作规范
+
+`mcp-server/server.py` 已内置 `instructions` 协议提示词，并在 [`mcp-server/WORLDINFO_GUIDE.md`](mcp-server/WORLDINFO_GUIDE.md) 中提供完整规范（包含先查后写、`keys` 防误触、触发策略与第三人称正文规范）。
