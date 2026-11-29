@@ -1,0 +1,65 @@
+.wi-bridge-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.wi-bridge-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wi-bridge-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+
+.wi-bridge-badge.connected {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.wi-bridge-badge.connecting {
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.wi-bridge-badge.disconnected {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.wi-bridge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wi-bridge-row label {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.wi-bridge-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wi-bridge-log {
+  font-size: 12px;
+  opacity: 0.8;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  word-break: break-word;
+}

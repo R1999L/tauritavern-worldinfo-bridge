@@ -1,0 +1,13 @@
+{
+  "display_name": "WorldInfo Bridge (MCP)",
+  "loading_order": 50,
+  "requires": [],
+  "optional": [],
+  "dependencies": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Antigravity",
+  "version": "0.1.0",
+  "homePage": "https://github.com/Darkatse/TauriTavern",
+  "auto_update": false
+}
